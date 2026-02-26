@@ -14,7 +14,7 @@ app.use(cookieParser());
 
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || "http://localhost:5173",
+    origin: process.env.CLIENT_URL || true,
     credentials: true,
   })
 );
@@ -23,10 +23,10 @@ app.use("/api/auth", authrouter);
 app.use("/api/posts", postrouter);
 app.use("/api/user", userrouter);
 
-app.use(express.static(path.join(__dirname, "public/dist")));
+app.use(express.static(path.join(__dirname, "../public/dist")));
 
-app.get("*", (req, res) => {
-  res.sendFile(path.join(__dirname, "public"));
+app.use((req, res) => {
+  res.sendFile(path.join(__dirname, "../public/dist/index.html"));
 });
 
 module.exports = app;
