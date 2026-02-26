@@ -1,46 +1,28 @@
-import axios from 'axios'
+import axios from "axios";
 
 let api = axios.create({
-    baseURL: 'http://localhost:3000/api/auth',
-    withCredentials: true
-})
+  baseURL: "",
+  withCredentials: true
+});
 
 export let login = async (username, password) => {
-    try {
-        let res = await api.post('/login', {
-            username,
-            password
-        }
-        )
-        return res.data
-    }
-    catch (err) {
-        throw err
+  let res = await api.post("/api/auth/login", {
+    username,
+    password
+  });
+  return res.data;
+};
 
-    }
-}
 export let register = async (username, email, password) => {
-    try {
-        let res = await api.post('/register',
-            {
-                username,
-                email,
-                password
-            }
-        )
-        return res.data
-    }
-    catch (err) {
-throw err
-    }
-}
-export let getme = async () => {
-    try {
-        let res = await api.get('/get-me')
-        return res.data
-    }
-    catch (err) {
-        console.log(err);
+  let res = await api.post("/api/auth/register", {
+    username,
+    email,
+    password
+  });
+  return res.data;
+};
 
-    }
-}
+export let getme = async () => {
+  let res = await api.get("/api/auth/get-me");
+  return res.data;
+};
