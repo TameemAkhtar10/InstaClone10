@@ -15,7 +15,11 @@ const Feed = () => {
     if (loading) return <h1>Feed is Loading...</h1>;
 
     // Check if feed is empty
-    if (!feed || feed.length === 0) return <h1>No posts found.</h1>;
+    if (!feed || feed.length === 0)
+         return <div>
+            <Navbar />; 
+            <h2 className="no-posts-message">No posts to display. Follow some users to see their posts here!</h2>
+         </div>
 
     return (
         <main className="feed-page">
