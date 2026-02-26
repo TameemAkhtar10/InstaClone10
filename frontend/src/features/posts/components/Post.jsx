@@ -2,6 +2,13 @@ import React from 'react'
 import { UsePost } from '../hooks/usepost';
 
 const Post = ({ user, post,handleunlikepost,handlelikepost }) => {
+    console.log("Rendering Post component with post:", post);
+    console.log("Post user:", user.username);
+    console.log(user.profile_image)
+    console.log("Post isliked:", user);
+
+    const { feed } = UsePost();
+    console.log("Current feed in Post component:", feed);
    
 
     return (

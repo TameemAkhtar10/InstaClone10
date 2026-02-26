@@ -144,32 +144,30 @@ async function unlikepostcontroller (req,res){
 async function getfeedcontroller(req, res) {
   try {
     let user = req.user;
+    console.log("Feed user:", user);
     
-    console.log('================');
-    console.log('🔍 req.user:', user);
-    console.log('🔍 username:', user?.username);
-    console.log('================');
-
     if (!user) {
       return res.status(401).json({ message: 'User not authenticated' });
     }
 
     let posts = await Promise.all(
       (await postmodel.find().populate('user').lean()).map(async (post) => {
+        
+        console.log('🔴 POST USER AFTER POPULATE:', post.user);
+        console.log('🔴 USER TYPE:', typeof post.user);
+        
         let isliked = await likemodel.findOne({
           user: user.username,
           post: post._id
         });
         
-        console.log(`Post ${post._id}:`);
-        console.log('  - Searching for user:', user.username);
-        console.log('  - Like found:', isliked);
-        console.log('  - isliked:', !!isliked);
-        
         post.isliked = !!isliked;
         return post;
       })
     );
+
+    console.log('🟢 FINAL POSTS BEFORE SENDING:', posts[0]);
+    console.log('🟢 FIRST POST USER:', posts[0]?.user);
 
     res.status(200).json({
       message: 'posts fetched successfully',
@@ -180,7 +178,6 @@ async function getfeedcontroller(req, res) {
     res.status(500).json({ message: error.message });
   }
 }
-
 
 module.exports = {
   createpostcontroller,

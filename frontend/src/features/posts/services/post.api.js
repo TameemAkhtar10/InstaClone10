@@ -6,7 +6,7 @@ let api = axios.create({
 });
 
 export let getfeed = async () => {
-  let res = await api.get("/api/posts/feed");
+  let res = await api.get("/api/posts/feeds");
   return res.data;
 };
 
